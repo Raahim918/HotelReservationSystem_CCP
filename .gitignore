@@ -1,0 +1,23 @@
+# Java compiled files 
+*.class 
+*.log 
+# Temporary files 
+src/\# 
+src/cd 
+src/color 
+src/del 
+src/dir 
+src/git 
+src/java 
+src/javac 
+src/ls 
+src/main 
+src/main) 
+src/main_program_output.pngcolor 
+src/master) 
+src/move 
+src/ren 
+src/src 
+src/start 
+src/test 
+src/type 
