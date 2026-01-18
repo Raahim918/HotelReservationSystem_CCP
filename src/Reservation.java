@@ -1,23 +1,28 @@
 import java.util.Date;
 
 public class Reservation {
+    private static int nextId = 1;
     private int reservationNumber;
-    private Date reservationDate;
-    private Date startDate;
-    private Date endDate;
     private Guest guest;
     private Room room;
+    private Date checkInDate;
+    private Date checkOutDate;
 
-    public Reservation(int reservationNumber, Guest guest, Room room, Date startDate, Date endDate) {
-        this.reservationNumber = reservationNumber;
+    public Reservation(Guest guest, Room room, Date checkIn, Date checkOut) {
+        this.reservationNumber = nextId++;
         this.guest = guest;
         this.room = room;
-        this.startDate = startDate;
-        this.endDate = endDate;
-        this.reservationDate = new Date();
+        this.checkInDate = checkIn;
+        this.checkOutDate = checkOut;
     }
 
-    public int getReservationNumber() { return reservationNumber; }
-    public Guest getGuest() { return guest; }
-    public Room getRoom() { return room; }
+    public int getReservationNumber() {
+        return reservationNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "Reservation #" + reservationNumber + " for " + guest.getName() + 
+               ", Room " + room.getRoomNumber() + ", " + checkInDate + " to " + checkOutDate;
+    }
 }

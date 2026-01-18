@@ -7,50 +7,40 @@ public class Hotel {
 
     public Hotel(String name) {
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Hotel name cannot be empty");
+            throw new IllegalArgumentException("Hotel name cannot be null or empty");
         }
-        this.name = name;
+        this.name = name.trim();
         this.rooms = new ArrayList<>();
-    }
-
-    // Add room to hotel
-    public void addRoom(Room room) {
-        if (room == null) {
-            throw new IllegalArgumentException("Room cannot be null");
-        }
-        rooms.add(room);
-    }
-
-    // Check room availability
-    public boolean isRoomAvailable(int roomNumber) {
-        for (Room room : rooms) {
-            if (room.getNumber() == roomNumber) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    // Get all rooms
-    public List<Room> getAllRooms() {
-        return new ArrayList<>(rooms);
-    }
-
-    // Get specific room by number
-    public Room getRoomByNumber(int roomNumber) {
-        for (Room room : rooms) {
-            if (room.getNumber() == roomNumber) {
-                return room;
-            }
-        }
-        throw new IllegalArgumentException("Room not found: " + roomNumber);
     }
 
     public String getName() {
         return name;
     }
 
-    public int getTotalRooms() {
-        return rooms.size();
+    public List<Room> getRooms() {
+        return new ArrayList<>(rooms);
+    }
+
+    public void addRoom(Room room) {
+        if (room == null) {
+            throw new IllegalArgumentException("Room cannot be null");
+        }
+        if (rooms.contains(room)) {
+            throw new IllegalStateException("Room already exists in the hotel");
+        }
+        rooms.add(room);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Hotel)) return false;
+        Hotel other = (Hotel) obj;
+        return this.name.equalsIgnoreCase(other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name.toLowerCase().hashCode();
     }
 }

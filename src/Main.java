@@ -1,94 +1,90 @@
 import java.util.Date;
+import java.util.Calendar;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("==========================================");
-        System.out.println("    HOTEL RESERVATION SYSTEM - CCP       ");
-        System.out.println("    By: Syed Saad Luqman                 ");
-        System.out.println("==========================================\n");
+        System.out.println(" HOTEL RESERVATION SYSTEM - CCP ");
+        System.out.println(" By: Syed Saad Luqman ");
+        System.out.println("==========================================");
 
-        // ============ 1. HOTEL CHAIN CREATE KARNA ============
+        // 1. Hotel Chain
         HotelChain luxuryChain = new HotelChain("Luxury Stays International");
-        System.out.println("✅ Hotel Chain Initialized\n");
+        System.out.println("Hotel Chain Initialized\n");
 
-        // ============ 2. HOTELS CREATE KARNA ============
+        // 2. Hotels
         Hotel hotel1 = new Hotel("Sea View Grand");
         Hotel hotel2 = new Hotel("Mountain Resort");
         Hotel hotel3 = new Hotel("City Center Plaza");
 
-        // ============ 3. HOTELS KO CHAIN MEIN ADD KARNA ============
         luxuryChain.addHotel(hotel1);
         luxuryChain.addHotel(hotel2);
         luxuryChain.addHotel(hotel3);
 
-        // ============ 4. ROOM TYPES CREATE KARNA ============
+        // 3. Room Types
         RoomType singleType = new RoomType(RoomType.RoomKind.SINGLE, 100.0);
         RoomType doubleType = new RoomType(RoomType.RoomKind.DOUBLE, 150.0);
         RoomType suiteType = new RoomType(RoomType.RoomKind.SUITE, 300.0);
 
-        // ============ 5. ROOMS CREATE KARNA ============
+        // 4. Rooms
         Room room101 = new Room(101, singleType);
         Room room102 = new Room(102, doubleType);
         Room room201 = new Room(201, suiteType);
         Room room202 = new Room(202, doubleType);
 
-        // ============ 6. ROOMS KO HOTELS MEIN ADD KARNA ============
         hotel1.addRoom(room101);
         hotel1.addRoom(room102);
         hotel2.addRoom(room201);
         hotel3.addRoom(room202);
 
-        // ============ 7. GUESTS CREATE KARNA ============
-        Guest guest1 = new Guest("Ali Ahmed", "Gulshan, Karachi");
-        Guest guest2 = new Guest("Sara Khan", "DHA, Lahore");
-        Guest guest3 = new Guest("Usman Malik", "Islamabad");
+        // 5. Guests
+        Guest guest1 = new Guest("Ali Khan", "ali@email.com");
+        Guest guest2 = new Guest("Sara Ahmed", "sara@email.com");
+        Guest guest3 = new Guest("John Doe", "john@email.com");
 
-        // ============ 8. DATES CREATE KARNA ============
+        // 6. Dates
         Date today = new Date();
-        Date tomorrow = new Date(today.getTime() + (1000 * 60 * 60 * 24)); // +1 day
-        Date nextWeek = new Date(today.getTime() + (1000 * 60 * 60 * 24 * 7)); // +7 days
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(today);
+        cal.add(Calendar.DATE, 1);
+        Date tomorrow = cal.getTime();
+        cal.add(Calendar.DATE, 6);
+        Date nextWeek = cal.getTime();
 
-        // ============ 9. RESERVATIONS CREATE KARNA ============
-        System.out.println("\n=== MAKING RESERVATIONS ===");
-        
-        // Reservation 1
+        // 7. Reservations
+        System.out.println("Making reservations...");
         Reservation res1 = luxuryChain.makeReservation(hotel1, guest1, room101, today, tomorrow);
-        
-        // Reservation 2
         Reservation res2 = luxuryChain.makeReservation(hotel2, guest2, room201, tomorrow, nextWeek);
-        
-        // Reservation 3
         Reservation res3 = luxuryChain.makeReservation(hotel3, guest3, room202, today, nextWeek);
 
-        // ============ 10. PAYER CREATE KARNA ============
-        System.out.println("\n=== PAYMENT PROCESSING ===");
+        // 8. Payment
         luxuryChain.createReserverPayer("4111-1111-1111-1111");
         luxuryChain.createReserverPayer("5555-5555-5555-4444");
 
-        // ============ 11. CHECK-IN / CHECK-OUT ============
-        System.out.println("\n=== GUEST CHECK-IN ===");
+        // 9. Check-in/out
         luxuryChain.checkInGuest(res1.getReservationNumber());
         luxuryChain.checkInGuest(res2.getReservationNumber());
-
-        System.out.println("\n=== GUEST CHECK-OUT ===");
         luxuryChain.checkOutGuest(res1.getReservationNumber());
 
-        // ============ 12. RESERVATION CANCEL KARNA ============
-        System.out.println("\n=== CANCELLING RESERVATION ===");
+        // 10. Cancel one reservation
         luxuryChain.cancelReservation(res3.getReservationNumber());
 
-        // ============ 13. DISPLAY ALL INFO ============
+        // 11. Display all
         luxuryChain.displayAllHotels();
         luxuryChain.displayAllReservations();
 
-        // ============ 14. FINAL SUMMARY ============
+        // 12. Final summary
         System.out.println("\n==========================================");
-        System.out.println("            SYSTEM SUMMARY                ");
+        System.out.println(" SUMMARY ");
         System.out.println("==========================================");
-        System.out.println("Hotel Chain: " + luxuryChain.getName());
         System.out.println("Total Hotels: " + luxuryChain.getHotels().size());
         System.out.println("Total Reservations: " + luxuryChain.getTotalReservations());
-        System.out.println("Status: ✅ SYSTEM OPERATIONAL");
+        System.out.println("Program completed successfully.");
         System.out.println("==========================================");
     }
 }
+
+
+
+
+
